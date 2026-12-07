@@ -212,8 +212,10 @@ elif page == "AI Assistant":
     st.write("Ask a general question about hospital OPD services.")
 
     # Get Gemini API key securely
+    try:
+    gemini_api_key = st.secrets["GEMINI_API_KEY"]
+except Exception:
     gemini_api_key = os.environ.get("GEMINI_API_KEY")
-
     # Create Gemini client
     client = genai.Client(api_key=gemini_api_key)
 
