@@ -205,11 +205,69 @@ elif page == "Departments":
 # 8. AI Assistant
 # --------------------------------
 
+
 elif page == "AI Assistant":
 
     st.header("🤖 SmartCare AI Chatbot")
 
     st.write("Ask a general question about hospital OPD services.")
+
+    # Create Gemini connection
+    if not gemini_api_key:
+        st.error("Gemini API key is missing. Please configure it in Streamlit Secrets.")
+
+    else:
+        client = genai.Client(api_key=gemini_api_key)
+
+        # Chat input
+        user_question = st.chat_input("Ask SmartCare AI...")
+
+        if user_question:
+
+            # Display user's question
+            st.chat_message("user").write(user_question)
+
+            # Prepare assistant instructions
+            prompt = f"""
+            You are SmartCare AI, a hospital OPD information assistant
+            for DHQ Teaching Hospital Timergara, Lower Dir, Pakistan.
+
+            Answer in the same language as the user's question:
+            English, Urdu, or Roman Urdu.
+
+            Provide general hospital and OPD information only.
+
+            Do not diagnose diseases, prescribe medicines, or recommend
+            medical treatments.
+
+            Do not invent hospital timings, fees, phone numbers,
+            doctors, departments, or available services.
+
+            If information is unknown, clearly say it needs confirmation
+            from the hospital.
+
+            For emergencies, advise the user to seek immediate
+            professional medical assistance.
+
+            User question: {user_question}
+            """
+
+            # Generate Gemini response
+            try:
+                response = client.models.generate_content(
+                    model="gemini-3.5-flash-lite",
+                    contents=prompt
+                )
+
+                st.chat_message("assistant").write(response.text)
+
+            except Exception as e:
+                st.error(f"AI Assistant error: {e}")
+
+    st.warning(
+        "Disclaimer: SmartCare AI provides general hospital information "
+        "only. It does not provide diagnosis or treatment."
+    )
 
    # Get Gemini API key
 gemini_api_key = os.environ.get("GEMINI_API_KEY")
