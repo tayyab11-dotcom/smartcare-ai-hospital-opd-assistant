@@ -257,6 +257,9 @@ elif page == "AI Assistant":
             For emergencies, advise the user to seek immediate
             professional medical assistance.
 
+                        Do not add a separate disclaimer at the end of your answer.
+            The application displays its safety disclaimer separately.
+
             User question: {user_question}
             """
 
