@@ -4,6 +4,14 @@ import pandas as pd
 from google import genai
 import os
 
+# Get Gemini API key
+gemini_api_key = os.environ.get("GEMINI_API_KEY")
+
+try:
+    gemini_api_key = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    pass
+    
 # --------------------------------
 # 1. Page Configuration
 # --------------------------------
